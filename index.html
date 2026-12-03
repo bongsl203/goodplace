@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="원하는 여행지를 입력하면 실시간 웹 검색으로 인기 명소 5곳과 현장 사진을 모아 1인칭 여행 블로그를 만들어주는 GoodPlace" />
+  <title>GoodPlace — 실시간 여행지 추천 웹 블로그</title>
+
+  <!-- Google Fonts: 에디토리얼 세리프 + 산세리프 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- 스타일시트 -->
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/blog.css" />
+</head>
+<body>
+  <!-- 상단 고정 헤더 -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" id="brandHomeBtn" aria-label="GoodPlace 홈으로 이동">
+        <span class="brand-mark" aria-hidden="true">GP</span>
+        <span class="brand-text">
+          <strong>GoodPlace</strong>
+          <small>Travelogue Journal</small>
+        </span>
+      </a>
+
+      <nav class="header-actions" aria-label="주요 메뉴">
+        <button type="button" class="btn btn-ghost hidden" id="headerBackBtn">
+          <span aria-hidden="true">←</span> 새 여행지 검색
+        </button>
+        <button type="button" class="btn btn-outline hidden" id="headerPrintBtn">
+          <span aria-hidden="true">🖨</span> 블로그 저장/인쇄
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         1. 랜딩 페이지 뷰
+         ========================================================= -->
+    <section class="landing-view" id="landingView" aria-label="여행지 검색 랜딩 페이지">
+      <div class="landing-hero">
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <div class="container hero-content">
+          <p class="hero-eyebrow">LIVE WEB SEARCH · CURATED TOP 5 SPOTS</p>
+          <h1 class="hero-title">
+            어디로 떠나고 싶으신가요?<br />
+            <span>발길 닿는 5곳의 여행기</span>를 지금 써 드립니다.
+          </h1>
+          <p class="hero-subtitle">
+            여행 장소를 입력하면 실시간 웹 검색으로 대중이 사랑하는 대표 명소 5곳과
+            실제 현장 사진을 찾아, 마치 직접 다녀온 듯한 감성 여행 블로그로 완성합니다.
+          </p>
+
+          <!-- 핵심 여행지 검색 창 -->
+          <form class="search-card" id="destinationForm" autocomplete="off" novalidate>
+            <label for="destinationInput" class="sr-only">여행 장소 입력</label>
+            <div class="search-input-wrap">
+              <span class="search-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="destinationInput"
+                name="destination"
+                class="search-input"
+                placeholder="여행지를 입력하세요 (예: 제주도, 경주, 부산, 교토, 파리...)"
+                maxlength="60"
+                required
+              />
+              <button type="button" class="search-clear hidden" id="clearInputBtn" aria-label="입력 지우기">
+                ✕
+              </button>
+            </div>
+            <button type="submit" class="btn btn-primary search-submit" id="searchSubmitBtn">
+              여행 블로그 만들기
+            </button>
+          </form>
+
+          <!-- 에러/안내 메시지 영역 -->
+          <div class="inline-alert hidden" id="landingError" role="alert"></div>
+
+          <!-- 인기 추천 여행지 퀵 칩 -->
+          <div class="quick-picks">
+            <span class="quick-picks-label">지금 인기 있는 여행지</span>
+            <div class="quick-picks-list" id="quickPicksList" role="list">
+              <!-- JS에서 동적 생성 -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 작동 방식 소개 섹션 -->
+      <div class="container features-section">
+        <div class="section-heading">
+          <span class="section-kicker">HOW IT WORKS</span>
+          <h2>검색 한 번으로 완성되는 생생한 여행 매거진</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-step">01</div>
+            <h3>실시간 웹 검색 &amp; 인기도 분석</h3>
+            <p>
+              입력한 여행지의 좌표와 위키백과·월간 조회수 데이터를 실시간 탐색해
+              대중적으로 검증된 인기 명소 5곳을 선별합니다.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-step">02</div>
+            <h3>현장 사진 자동 큐레이션</h3>
+            <p>
+              Wikipedia와 Wikimedia Commons에서 각 명소에 어울리는 실제 풍경·건축
+              고화질 사진을 검색하고 지도·로고 이미지를 자동 제외합니다.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-step">03</div>
+            <h3>1인칭 여행 블로그 완성</h3>
+            <p>
+              아침부터 노을까지 하루 동선에 맞춰 마치 직접 걸으며 기록한 듯한
+              여행 에세이, 현장 팩트, 지도 링크, 포토 갤러리를 출력합니다.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 최근 작성한 여행 블로그 히스토리 -->
+      <div class="container recent-section hidden" id="recentSection">
+        <div class="section-heading recent-heading">
+          <div>
+            <span class="section-kicker">RECENT JOURNALS</span>
+            <h2>최근에 펼쳐본 여행 블로그</h2>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearHistoryBtn">
+            기록 지우기
+          </button>
+        </div>
+        <div class="recent-grid" id="recentGrid">
+          <!-- localStorage 기반 동적 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. 실시간 웹 검색 진행 뷰 (로딩 타임라인)
+         ========================================================= -->
+    <section class="loading-view hidden" id="loadingView" aria-live="polite" aria-label="여행 블로그 생성 중">
+      <div class="container loading-card">
+        <div class="loading-spinner" aria-hidden="true">
+          <div class="spinner-ring"></div>
+          <span class="spinner-plane">✈</span>
+        </div>
+
+        <p class="loading-kicker">LIVE TRAVELOGUE CURATION</p>
+        <h2 class="loading-title">
+          <span id="loadingDestinationName">여행지</span>의 숨은 이야기를 찾고 있습니다
+        </h2>
+        <p class="loading-subtitle" id="loadingStatusText">
+          실시간 웹 검색을 시작하는 중입니다...
+        </p>
+
+        <ol class="progress-steps" id="progressSteps">
+          <li class="progress-step" data-step="1">
+            <span class="step-dot">1</span>
+            <div class="step-copy">
+              <strong>여행지 위치 및 기본 정보 검색</strong>
+              <small>지리 좌표와 지역 특성을 파악합니다.</small>
+            </div>
+          </li>
+          <li class="progress-step" data-step="2">
+            <span class="step-dot">2</span>
+            <div class="step-copy">
+              <strong>대중 인기 명소 5곳 선별</strong>
+              <small>조회수와 관광 적합도를 분석해 Top 5를 선정합니다.</small>
+            </div>
+          </li>
+          <li class="progress-step" data-step="3">
+            <span class="step-dot">3</span>
+            <div class="step-copy">
+              <strong>명소별 실제 현장 사진 웹 검색</strong>
+              <small>여행지 히어로 커버와 각 명소별 사진을 수집합니다.</small>
+            </div>
+          </li>
+          <li class="progress-step" data-step="4">
+            <span class="step-dot">4</span>
+            <div class="step-copy">
+              <strong>1인칭 여행 블로그 집필</strong>
+              <small>시간대별 동선과 여행기 아티클을 완성합니다.</small>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. 동적 생성 여행 블로그 뷰
+         ========================================================= -->
+    <article class="blog-view hidden" id="blogView" aria-label="생성된 여행 블로그">
+      <!-- JS Renderer에서 동적으로 전체 블로그 콘텐츠를 삽입 -->
+    </article>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong class="footer-brand">GoodPlace Travelogue</strong>
+        <p class="footer-desc">
+          순수 HTML · CSS · JavaScript 기반 실시간 여행지 추천 웹 블로그
+        </p>
+      </div>
+      <p class="footer-credits">
+        여행 정보 및 사진 출처: Wikipedia · Wikimedia Commons · OpenStreetMap (CC 라이선스 준수)
+      </p>
+    </div>
+  </footer>
+
+  <!-- 포토 라이트박스 모달 -->
+  <div class="lightbox hidden" id="photoLightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+    <div class="lightbox-backdrop" data-close-lightbox="true"></div>
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="닫기">✕</button>
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrevBtn" aria-label="이전 사진">‹</button>
+      <figure class="lightbox-figure">
+        <img src="" alt="" id="lightboxImg" />
+        <figcaption class="lightbox-caption">
+          <strong id="lightboxTitle"></strong>
+          <span id="lightboxCredit"></span>
+        </figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNextBtn" aria-label="다음 사진">›</button>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div class="toast hidden" id="toastNotice" role="status" aria-live="polite"></div>
+
+  <!-- 애플리케이션 스크립트 (file:// 및 로컬 서버 양쪽 호환) -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/webSearch.js"></script>
+  <script defer src="js/photoSearch.js"></script>
+  <script defer src="js/blogComposer.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

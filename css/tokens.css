@@ -1,0 +1,48 @@
+/* GoodPlace 디자인 토큰 */
+:root {
+  /* 컬러 팔레트: 따뜻한 여행 매거진 페이퍼 톤 */
+  --bg-paper: #faf8f4;
+  --bg-surface: #ffffff;
+  --bg-muted: #f1ede4;
+  --bg-warm-tint: #f6efe4;
+  --bg-dark: #181714;
+
+  --text-primary: #1c1b18;
+  --text-secondary: #57534a;
+  --text-muted: #847e72;
+  --text-inverse: #faf8f4;
+
+  --accent-terracotta: #c85a32;
+  --accent-terracotta-hover: #ae4823;
+  --accent-terracotta-soft: rgba(200, 90, 50, 0.11);
+
+  --accent-forest: #234e42;
+  --accent-forest-soft: rgba(35, 78, 66, 0.1);
+
+  --border-subtle: rgba(28, 27, 24, 0.1);
+  --border-strong: rgba(28, 27, 24, 0.2);
+
+  /* 타이포그래피 */
+  --font-serif: 'Noto Serif KR', Georgia, serif;
+  --font-display: 'Playfair Display', 'Noto Serif KR', Georgia, serif;
+  --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* 라운드 및 그림자 */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(28, 27, 24, 0.06);
+  --shadow-md: 0 10px 30px rgba(28, 27, 24, 0.08);
+  --shadow-lg: 0 24px 60px rgba(28, 27, 24, 0.14);
+
+  /* 레이아웃 크기 */
+  --container-max: 1120px;
+  --article-max: 760px;
+  --media-max: 980px;
+  --header-height: 70px;
+
+  /* 트랜지션 */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,22 @@
+# OS 및 편집기 임시 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python / uv 캐시 (로컬 테스트 서버용)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / 로그
+node_modules/
+*.log
+
+# 환경 변수
+.env
+.env.local
